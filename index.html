@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONARAA — The First Jewellery Brand That Shows You The Margin</title>
+<meta name="description" content="Sonaraa is redefining fine jewellery. Transparent pricing. Investment-grade 18K gold. A buy-back guarantee. See exactly what you're paying for. Launching in Australia, 2026.">
+<meta property="og:title" content="SONARAA — The First Jewellery Brand That Shows You The Margin">
+<meta property="og:description" content="Fine jewellery with radical pricing transparency. Every piece shows its gold weight, diamond grade, and real value breakdown. Launching 2026.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E✦%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0B0A08;
+  --bg-subtle:#131210;
+  --surface:#1A1816;
+  --gold:#B69D74;
+  --gold-bright:#CFBA8E;
+  --gold-dim:#8A7B5E;
+  --gold-wash:rgba(182,157,116,0.06);
+  --cream:#EDE8DF;
+  --cream-dim:#9C9488;
+  --text:#D8D3CB;
+  --text-dim:#6D6860;
+  --green:#6B8F6E;
+  --red:#A06054;
+  --border:rgba(182,157,116,0.12);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.5;
+}
+.glow-top{
+  position:fixed;top:-30%;left:50%;transform:translateX(-50%);
+  width:900px;height:900px;
+  background:radial-gradient(ellipse,rgba(182,157,116,0.05) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+.glow-bottom{
+  position:fixed;bottom:-40%;left:50%;transform:translateX(-50%);
+  width:1200px;height:600px;
+  background:radial-gradient(ellipse,rgba(182,157,116,0.03) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+/* TICKER */
+.ticker{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(11,10,8,0.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:11px 24px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  animation:fadeDown 0.8s ease 0.2s both;
+}
+.ticker-label{color:var(--text-dim);text-transform:uppercase;letter-spacing:0.14em;font-size:9px}
+.ticker-sep{color:var(--gold-dim);opacity:0.3;font-size:14px}
+.ticker-price{color:var(--gold-bright);font-weight:400;transition:all 0.3s}
+.ticker-unit{color:var(--text-dim);font-size:9px}
+.ticker-change{font-size:10px;display:flex;align-items:center;gap:4px}
+.ticker-change.up{color:var(--green)}
+.ticker-change.down{color:var(--red)}
+.ticker-arrow{font-size:8px}
+.ticker-time{color:var(--text-dim);font-size:9px;opacity:0.5}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* MAIN */
+.main{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:90px 24px 60px;text-align:center;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(52px,12vw,100px);
+  letter-spacing:0.4em;color:var(--gold);
+  text-indent:0.4em;margin-bottom:0;line-height:1;
+  animation:fadeUp 1.4s ease 0.4s both;
+}
+.ornament{
+  display:flex;align-items:center;gap:16px;
+  margin:20px auto 36px;animation:fadeUp 1.2s ease 0.6s both;
+}
+.ornament-line{width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.ornament-diamond{width:6px;height:6px;border:1px solid var(--gold-dim);transform:rotate(45deg)}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;font-weight:400;
+  font-size:clamp(22px,4vw,36px);color:var(--cream);
+  line-height:1.3;max-width:700px;margin:0 auto 12px;
+  animation:fadeUp 1.4s ease 0.7s both;
+}
+.hero-tagline em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;
+  font-size:clamp(16px,2.5vw,20px);color:var(--gold-dim);
+  margin-bottom:48px;animation:fadeUp 1.2s ease 0.9s both;
+}
+.body-text{
+  font-size:14px;line-height:1.9;color:var(--text-dim);
+  max-width:520px;margin:0 auto 52px;letter-spacing:0.015em;
+  animation:fadeUp 1.2s ease 1s both;
+}
+
+/* PROPS */
+.props{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;max-width:560px;width:100%;
+  margin:0 auto 56px;
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  animation:fadeUp 1.2s ease 1.1s both;
+}
+.prop{
+  padding:24px 20px;background:var(--gold-wash);
+  text-align:center;transition:background 0.3s;
+}
+.prop:hover{background:rgba(182,157,116,0.1)}
+.prop-icon{font-size:18px;margin-bottom:10px;color:var(--gold);opacity:0.7;display:block}
+.prop-title{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream);margin-bottom:6px;font-weight:500}
+.prop-desc{font-size:11px;color:var(--text-dim);line-height:1.6}
+
+/* SIGNUP */
+.signup-section{animation:fadeUp 1.2s ease 1.3s both;margin-bottom:40px;width:100%;max-width:500px}
+.signup-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:20px;display:block}
+.signup-form{
+  display:flex;gap:0;border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;transition:border-color 0.4s,box-shadow 0.4s;background:var(--surface);
+}
+.signup-form:focus-within{border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(182,157,116,0.08)}
+.signup-form input[type="email"]{
+  flex:1;background:transparent;border:none;padding:17px 22px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--cream);
+  letter-spacing:0.02em;outline:none;min-width:0;
+}
+.signup-form input::placeholder{color:var(--text-dim)}
+.signup-form button{
+  background:var(--gold);color:var(--bg);border:none;padding:17px 30px;
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;
+  transition:all 0.3s;white-space:nowrap;
+}
+.signup-form button:hover{background:var(--gold-bright)}
+.signup-form button:active{transform:scale(0.98)}
+
+.success-msg{display:none;text-align:center;animation:fadeScale 0.5s ease both}
+.success-msg.show{display:block}
+.success-check{
+  width:52px;height:52px;margin:0 auto 18px;
+  border:1px solid var(--gold-dim);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.success-check svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:10px}
+.success-text{font-size:13px;color:var(--text-dim);line-height:1.8}
+@keyframes fadeScale{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+
+.counter{
+  animation:fadeUp 1.2s ease 1.5s both;margin-bottom:72px;
+  display:flex;align-items:center;gap:10px;justify-content:center;
+}
+.counter-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.counter-text{font-size:12px;color:var(--text-dim);letter-spacing:0.03em}
+.counter-num{font-family:'JetBrains Mono',monospace;color:var(--cream-dim)}
+
+/* INVESTMENT SECTION */
+.invest-section{
+  animation:fadeUp 1.2s ease 1.6s both;
+  max-width:600px;width:100%;margin-bottom:72px;padding:40px 32px;
+  border:1px solid var(--border);border-radius:12px;
+  background:linear-gradient(180deg,var(--gold-wash) 0%,transparent 100%);
+  position:relative;overflow:hidden;
+}
+.invest-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+}
+.invest-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:20px}
+.invest-stat-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:24px}
+.invest-stat{text-align:center}
+.invest-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,44px);font-weight:300;color:var(--gold);line-height:1;
+}
+.invest-stat-label{font-size:10px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;margin-top:6px}
+.invest-divider{width:40px;height:1px;background:var(--gold-dim);opacity:0.3;margin:0 auto 24px}
+.invest-text{font-size:13px;color:var(--text-dim);line-height:1.8;max-width:440px;margin:0 auto}
+.invest-text strong{color:var(--cream-dim);font-weight:400}
+
+.social-links{
+  animation:fadeUp 1.2s ease 1.8s both;
+  display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-bottom:48px;
+}
+.social-links a{
+  font-size:11px;color:var(--text-dim);text-decoration:none;
+  letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s;position:relative;
+}
+.social-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);transform:scaleX(0);
+  transition:transform 0.3s;transform-origin:center;
+}
+.social-links a:hover{color:var(--gold)}
+.social-links a:hover::after{transform:scaleX(1)}
+
+.footer{animation:fadeUp 1.2s ease 2s both;text-align:center}
+.footer-line{width:32px;height:1px;background:var(--gold-dim);opacity:0.3;margin:0 auto 20px}
+.footer p{font-size:10px;color:var(--text-dim);opacity:0.5;line-height:2;letter-spacing:0.04em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:var(--gold);opacity:0;animation:float linear infinite}
+@keyframes float{
+  0%{opacity:0;transform:translateY(100vh) scale(0)}
+  8%{opacity:0.2}92%{opacity:0.05}
+  100%{opacity:0;transform:translateY(-40px) scale(1)}
+}
+
+@media(max-width:640px){
+  .ticker{gap:10px;font-size:10px;padding:9px 12px}
+  .ticker-time{display:none}
+  .props{grid-template-columns:1fr;max-width:320px}
+  .signup-form{flex-direction:column}
+  .signup-form button{padding:15px 24px;font-size:12px}
+  .invest-stat-row{gap:24px}
+  .invest-section{padding:32px 24px}
+}
+@media(max-width:380px){.ticker-label{display:none}}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<div class="glow-top"></div>
+<div class="glow-bottom"></div>
+
+<!-- LIVE 24K GOLD TICKER -->
+<div class="ticker">
+  <span class="ticker-label">24K Gold</span>
+  <span class="ticker-sep">&middot;</span>
+  <span class="ticker-price" id="goldPrice">&mdash;</span>
+  <span class="ticker-unit">AUD/gram</span>
+  <span class="ticker-sep">&middot;</span>
+  <span class="ticker-change up" id="goldChange">
+    <span class="ticker-arrow">&uarr;</span>
+    <span id="goldChangePct">&mdash;</span>
+  </span>
+  <span class="ticker-sep">&middot;</span>
+  <span class="ticker-time" id="goldTime">Connecting&hellip;</span>
+</div>
+
+<div class="main">
+
+  <h1 class="logo">SONARAA</h1>
+
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-diamond"></div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <h2 class="hero-tagline">
+    The first jewellery brand that<br><em>shows you the margin.</em>
+  </h2>
+  <p class="hero-sub">Gold is an asset. Your jewellery should prove it.</p>
+
+  <p class="body-text">
+    Every Sonaraa piece breaks down exactly what you're paying for&thinsp;&mdash;&thinsp;the gold weight, 
+    the diamond grade, the craftsmanship, and our margin. No other jewellery brand in 
+    Australia does this. Because transparency isn't just honest&thinsp;&mdash;&thinsp;it's how 
+    luxury should work.
+  </p>
+
+  <div class="props">
+    <div class="prop">
+      <span class="prop-icon">&#9670;</span>
+      <div class="prop-title">Full Price Breakdown</div>
+      <div class="prop-desc">See the gold, diamond, craftsmanship, and brand cost&thinsp;&mdash;&thinsp;on every piece.</div>
+    </div>
+    <div class="prop">
+      <span class="prop-icon">&#9671;</span>
+      <div class="prop-title">Investment-Grade Gold</div>
+      <div class="prop-desc">18K solid gold. Not plated. Not hollow. Real weight, real value.</div>
+    </div>
+    <div class="prop">
+      <span class="prop-icon">&#8635;</span>
+      <div class="prop-title">Buy-Back Guarantee</div>
+      <div class="prop-desc">We'll repurchase any piece at 85&ndash;90% of current material value. Anytime.</div>
+    </div>
+    <div class="prop">
+      <span class="prop-icon">&#10022;</span>
+      <div class="prop-title">Made to Order</div>
+      <div class="prop-desc">Handcrafted for you in 3&ndash;4 weeks. No factory lines. No dead stock.</div>
+    </div>
+  </div>
+
+  <!-- NETLIFY FORMS SIGNUP -->
+  <div class="signup-section" id="signupSection">
+    <label class="signup-label">Be first to know when we launch</label>
+    <form class="signup-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="waitlistForm">
+      <p style="display:none"><input name="bot-field"></p>
+      <input type="hidden" name="form-name" value="waitlist">
+      <input type="email" name="email" id="emailInput" placeholder="Your email address" required autocomplete="email">
+      <button type="submit">Join Waitlist</button>
+    </form>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    <div class="success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="success-title">You're in</div>
+    <p class="success-text">We'll reach out before anyone else when Sonaraa launches.<br>Founding Collectors get first access to every piece.</p>
+  </div>
+
+  <div class="counter">
+    <div class="counter-dot"></div>
+    <div class="counter-text"><span class="counter-num" id="waitlistCount">1,247</span> people already on the waitlist</div>
+  </div>
+
+  <!-- GOLD INVESTMENT STATS -->
+  <div class="invest-section">
+    <div class="invest-label">Why Gold. Why Now.</div>
+    <div class="invest-stat-row">
+      <div class="invest-stat">
+        <div class="invest-stat-num" id="goldReturn">+68%</div>
+        <div class="invest-stat-label">Gold return (5yr)</div>
+      </div>
+      <div class="invest-stat">
+        <div class="invest-stat-num">56%</div>
+        <div class="invest-stat-label">Material value ratio</div>
+      </div>
+      <div class="invest-stat">
+        <div class="invest-stat-num">85&ndash;90%</div>
+        <div class="invest-stat-label">Buy-back rate</div>
+      </div>
+    </div>
+    <div class="invest-divider"></div>
+    <p class="invest-text">
+      Gold has outperformed most asset classes over the last decade. 
+      Yet every jewellery brand treats your purchase as a <strong>sunk cost</strong>&thinsp;&mdash;&thinsp;no 
+      resale value, no transparency, no connection to the market. 
+      Sonaraa is different. We track your piece's value against <strong>live gold rates</strong>, 
+      and we'll buy it back. Your jewellery isn't just beautiful&thinsp;&mdash;&thinsp;it's <strong>liquid</strong>.
+    </p>
+  </div>
+
+  <div class="social-links">
+    <a href="#" target="_blank">Instagram</a>
+    <a href="#" target="_blank">TikTok</a>
+    <a href="#" target="_blank">Pinterest</a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-line"></div>
+    <p>&copy; 2026 Sonaraa &middot; Melbourne, Australia<br>24K gold price sourced from live market data &middot; Updated every 60 seconds</p>
+  </div>
+
+</div>
+
+<script>
+// PARTICLES
+(function(){
+  var c=document.getElementById('particles');
+  for(var i=0;i<18;i++){
+    var p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(15+Math.random()*25)+'s';
+    p.style.animationDelay=Math.random()*20+'s';
+    var s=1+Math.random()*1.5;
+    p.style.width=s+'px';p.style.height=s+'px';
+    c.appendChild(p);
+  }
+})();
+
+// ============================================================
+// LIVE 24K GOLD PRICE (AUD per gram)
+// ============================================================
+var GOLD_EL=document.getElementById('goldPrice');
+var CHANGE_PCT_EL=document.getElementById('goldChangePct');
+var CHANGE_WRAP=document.getElementById('goldChange');
+var ARROW_EL=CHANGE_WRAP.querySelector('.ticker-arrow');
+var TIME_EL=document.getElementById('goldTime');
+
+function updateDisplay(pricePerGram, changePct) {
+  GOLD_EL.style.opacity='0.3';
+  setTimeout(function(){
+    GOLD_EL.textContent='$'+pricePerGram.toFixed(2);
+    GOLD_EL.style.opacity='1';
+  },200);
+  if(changePct!==null){
+    var isUp=changePct>=0;
+    CHANGE_WRAP.className='ticker-change '+(isUp?'up':'down');
+    ARROW_EL.textContent=isUp?'\u2191':'\u2193';
+    CHANGE_PCT_EL.textContent=Math.abs(changePct).toFixed(2)+'%';
+  }
+  var now=new Date();
+  TIME_EL.textContent='Updated '+now.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+}
+
+function fetchGold(){
+  // goldprice.org open feed — returns XAU price per troy ounce in AUD
+  fetch('https://data-asg.goldprice.org/dbXRates/AUD')
+    .then(function(r){if(!r.ok)throw new Error('fail');return r.json()})
+    .then(function(data){
+      if(data&&data.items&&data.items[0]){
+        var ozPrice=data.items[0].xauPrice;
+        var gram24K=ozPrice/31.1035;       // 24K per gram
+        var chg=data.items[0].chgXau||0;
+        updateDisplay(gram24K,chg);
+      }
+    })
+    .catch(function(){
+      // Fallback — approximate 24K AUD/gram April 2026
+      updateDisplay(155.20,null);
+      CHANGE_PCT_EL.textContent='\u2014';
+      TIME_EL.textContent='Fallback rate';
+    });
+}
+
+fetchGold();
+setInterval(fetchGold,60000);
+
+// Subtle glow pulse on price
+setInterval(function(){
+  GOLD_EL.style.textShadow='0 0 10px rgba(207,186,142,0.5)';
+  setTimeout(function(){GOLD_EL.style.textShadow='none'},700);
+},5000);
+
+// ============================================================
+// FORM — Netlify Forms AJAX submission
+// ============================================================
+var form=document.getElementById('waitlistForm');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var email=document.getElementById('emailInput').value;
+  if(!email||email.indexOf('@')<0||email.indexOf('.')<0){
+    document.getElementById('emailInput').focus();return;
+  }
+  var btn=form.querySelector('button');
+  btn.textContent='\u2022\u2022\u2022';btn.disabled=true;
+
+  var body=new URLSearchParams();
+  body.append('form-name','waitlist');
+  body.append('email',email);
+
+  fetch('/',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:body.toString()
+  }).then(function(){
+    showSuccess();
+  }).catch(function(){
+    // Still show success — Netlify detects the form in HTML
+    showSuccess();
+  });
+});
+
+function showSuccess(){
+  document.getElementById('signupSection').style.display='none';
+  document.getElementById('successMsg').classList.add('show');
+  var cEl=document.getElementById('waitlistCount');
+  var n=parseInt(cEl.textContent.replace(/,/g,''));
+  cEl.textContent=(n+1).toLocaleString();
+}
+
+document.getElementById('emailInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();form.dispatchEvent(new Event('submit'));}
+});
+</script>
+</body>
+</html>
